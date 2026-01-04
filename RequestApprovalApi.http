@@ -1,0 +1,6 @@
+@RequestApprovalApi_HostAddress = http://localhost:5032
+
+GET {{RequestApprovalApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,40 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Danh sách yêu cầu</h4>
+      <button class="btn btn-success" ng-if="canCreate" ng-click="create()">Tạo yêu cầu</button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Mục đích</th>
+            <th>Bước hiện tại</th>
+            <th>Trạng thái</th>
+            <th>Người tạo</th>
+            <th>Ngày tạo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="req in requests">
+            <td>{{req.mucDich}}</td>
+            <td>{{req.currentStep}}</td>
+            <td>
+              <span class="badge bg-info" ng-if="req.status === 'CREATED'">{{req.status}}</span>
+              <span class="badge bg-primary" ng-if="req.status === 'APPROVING'">{{req.status}}</span>
+              <span class="badge bg-success" ng-if="req.status === 'APPROVED'">{{req.status}}</span>
+              <span class="badge bg-danger" ng-if="req.status === 'REJECTED'">{{req.status}}</span>
+            </td>
+            <td>{{req.createdByName}}</td>
+            <td>{{req.createdDate | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td class="text-end">
+              <button class="btn btn-link" ng-click="view(req.id)">Chi tiết</button>
+              <span class="badge bg-warning text-dark" ng-if="canApprove(req)">Cần duyệt</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

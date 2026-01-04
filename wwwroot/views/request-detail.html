@@ -1,0 +1,36 @@
+<div ng-if="request">
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h4 class="card-title">{{request.mucDich}}</h4>
+      <p><strong>Trạng thái:</strong> {{request.status}}</p>
+      <p><strong>Bước hiện tại:</strong> {{request.currentStep}}</p>
+      <p><strong>Ngày tạo:</strong> {{request.createdDate | date:'dd/MM/yyyy HH:mm'}}</p>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-header">Lịch sử duyệt</div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item" ng-repeat="h in history">
+        <strong>{{h.approver}}</strong> ({{h.approverRole}}) - {{h.action}}
+        <span class="text-muted float-end">{{h.actionDate | date:'dd/MM/yyyy HH:mm'}}</span>
+        <div ng-if="h.comment">Ghi chú: {{h.comment}}</div>
+      </li>
+      <li class="list-group-item" ng-if="!history.length">Chưa có dữ liệu</li>
+    </ul>
+  </div>
+
+  <div class="card shadow-sm" ng-if="canApprove()">
+    <div class="card-header">Duyệt yêu cầu</div>
+    <div class="card-body">
+      <div class="mb-3">
+        <textarea class="form-control" rows="3" placeholder="Ghi chú" ng-model="actionData.comment"></textarea>
+      </div>
+      <button class="btn btn-success me-2" ng-click="submitAction('APPROVE')">Duyệt</button>
+      <button class="btn btn-danger" ng-click="submitAction('REJECT')">Từ chối</button>
+      <div class="text-danger mt-3" ng-if="error">{{error}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-danger" ng-if="error && !request">{{error}}</div>

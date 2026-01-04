@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h4 class="card-title">Danh sách tài khoản</h4>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Phòng ban</th>
+                <th>Active</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="u in users">
+                <td>{{u.username}}</td>
+                <td>{{u.role}}</td>
+                <td>{{u.department}}</td>
+                <td>{{u.isActive ? 'Có' : 'Không'}}</td>
+                <td><button class="btn btn-link" ng-click="edit(u)">Sửa</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5" ng-if="selected">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Chỉnh sửa tài khoản</h4>
+        <form ng-submit="save()">
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="text" class="form-control" ng-model="selected.passwordHash">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phòng ban</label>
+            <input type="text" class="form-control" ng-model="selected.department">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Level</label>
+            <input type="text" class="form-control" ng-model="selected.level">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <input type="text" class="form-control" ng-model="selected.role">
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="activeToggle" ng-model="selected.isActive">
+            <label class="form-check-label" for="activeToggle">Active</label>
+          </div>
+          <div class="text-danger mb-3" ng-if="error">{{error}}</div>
+          <button class="btn btn-primary" type="submit">Lưu</button>
+          <button class="btn btn-secondary ms-2" type="button" ng-click="cancel()">Hủy</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">Đăng nhập</h4>
+        <form ng-submit="login()">
+          <div class="mb-3">
+            <label class="form-label">Tên đăng nhập</label>
+            <input type="text" class="form-control" ng-model="loginData.username" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control" ng-model="loginData.password" required>
+          </div>
+          <div class="text-danger mb-2" ng-if="error">{{error}}</div>
+          <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

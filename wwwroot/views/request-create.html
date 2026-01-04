@@ -1,0 +1,18 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="mb-3">Tạo yêu cầu mới</h4>
+    <form ng-submit="submit()">
+      <div class="mb-3">
+        <label class="form-label">Mục đích</label>
+        <input type="text" class="form-control" ng-model="form.mucDich" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nội dung</label>
+        <textarea class="form-control" rows="4" ng-model="form.noiDung" required></textarea>
+      </div>
+      <div class="text-danger mb-3" ng-if="error">{{error}}</div>
+      <button class="btn btn-primary" type="submit">Lưu</button>
+      <a class="btn btn-secondary ms-2" href="#!/requests">Hủy</a>
+    </form>
+  </div>
+</div>
